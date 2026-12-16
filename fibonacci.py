@@ -1,25 +1,6 @@
-MAX_N = 10000
-
-def _validate_n(n: int) -> None:
-    if isinstance(n, bool) or not isinstance(n, int):
-        raise TypeError("Значение n должно быть целым числом.")
-    if n < 1:
-        raise ValueError("Число n должно быть не меньше 1.")
-    if n > MAX_N:
-        raise ValueError(f"Число n не должно превышать {MAX_N}.")
-
-def get_fibonacci(n: int) -> int:
-    _validate_n(n)
-    a, b = 1, 1
-    for _ in range(n - 1):
+def get_fibonacci(n):
+    a = 1
+    b = 1
+    for i in range(n - 1):
         a, b = b, a + b
     return a
-
-def get_fibonacci_sequence(n: int) -> list[int]:
-    _validate_n(n)
-    sequence = []
-    a, b = 1, 1
-    for _ in range(n):
-        sequence.append(a)
-        a, b = b, a + b
-    return sequence
