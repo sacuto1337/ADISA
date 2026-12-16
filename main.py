@@ -1,79 +1,44 @@
-
-
 import argparse
 import sys
 
 from dodecagonal import get_dodecagonal, get_dodecagonal_sequence
 from fibonacci import get_fibonacci, get_fibonacci_sequence
 
-MAX_N = 10_000
-
+MAX_N = 10000
 
 def parse_natural_number(raw_value: str) -> int:
- 
     if not raw_value.isdigit():
-        raise argparse.ArgumentTypeError(
-            f"Некорректный ввод '{raw_value}'. Разрешены только натуральные числа без букв, знаков и символов (от 1 до {MAX_N})."
-        )
-
+        raise argparse.ArgumentTypeError("Введите целое число от 1 до 10000.")
     number = int(raw_value)
     if number < 1 or number > MAX_N:
-        raise argparse.ArgumentTypeError(
-            f"Число {number} вне допустимого диапазона. Введите число от 1 до {MAX_N}."
-        )
-
+        raise argparse.ArgumentTypeError("Число должно быть от 1 до 10000.")
     return number
 
-
 def parse_args() -> argparse.Namespace:
-
-    parser = argparse.ArgumentParser(
-        description="Вычисление чисел Фибоначчи и 12-угольных фигурных чисел."
-    )
-    parser.add_argument(
-        "mode",
-        choices=["fib", "dod"],
-        help="Тип последовательности: 'fib' — числа Фибоначчи, 'dod' — 12-угольные числа.",
-    )
-    parser.add_argument(
-        "n",
-        type=parse_natural_number,
-        help=f"Натуральное число n от 1 до {MAX_N}.",
-    )
-    parser.add_argument(
-        "-s",
-        "--seq",
-        action="store_true",
-        help="Вывести всю последовательность первых n чисел вместо одного значения.",
-    )
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=["fib", "dod"])
+    parser.add_argument("n", type=parse_natural_number)
+    parser.add_argument("-s", "--seq", action="store_true")
     return parser.parse_args()
 
-
 def main() -> None:
-
     args = parse_args()
-
     try:
         if args.mode == "fib":
             if args.seq:
                 result = get_fibonacci_sequence(args.n)
-                print(f"Первые {args.n} чисел Фибоначчи: {', '.join(map(str, result))}")
+                print(*result, sep=", ")
             else:
-                result = get_fibonacci(args.n)
-                print(f"{args.n}-е число Фибоначчи: {result}")
-
+                print(get_fibonacci(args.n))
         elif args.mode == "dod":
             if args.seq:
                 result = get_dodecagonal_sequence(args.n)
-                print(f"Первые {args.n} 12-угольных чисел: {', '.join(map(str, result))}")
+                print(*result, sep=", ")
             else:
-                result = get_dodecagonal(args.n)
-                print(f"{args.n}-е 12-угольное число: {result}")
-
+                print(get_dodecagonal(args.n))
     except (ValueError, TypeError) as err:
-        print(f"Ошибка ввода: {err}", file=sys.stderr)
+        print(f"Ошибка: {err}", file=sys.stderr)
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()
