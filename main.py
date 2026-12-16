@@ -1,4 +1,4 @@
-"""Главный модуль программы с интерфейсом командной строки (CLI)."""
+
 
 import argparse
 import sys
@@ -10,10 +10,7 @@ MAX_N = 10_000
 
 
 def parse_natural_number(raw_value: str) -> int:
-    """
-    Проверяет, что введена строка только из цифр, представляющая
-    натуральное число от 1 до 10 000.
-    """
+ 
     if not raw_value.isdigit():
         raise argparse.ArgumentTypeError(
             f"Некорректный ввод '{raw_value}'. Разрешены только натуральные числа без букв, знаков и символов (от 1 до {MAX_N})."
@@ -29,7 +26,7 @@ def parse_natural_number(raw_value: str) -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    """Разбор аргументов командной строки."""
+
     parser = argparse.ArgumentParser(
         description="Вычисление чисел Фибоначчи и 12-угольных фигурных чисел."
     )
@@ -53,7 +50,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    """Точка входа в программу."""
+
     args = parse_args()
 
     try:
